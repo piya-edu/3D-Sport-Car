@@ -1,0 +1,16 @@
+partdown 3
+part "ที่นั่งคนขับ" {
+  material "Foam and leather" (density: 120 kg/m3)
+  color "#c98f5f"
+  made by mold
+  sketch side_view on yz(-240 mm) {
+    seat = path([-330 mm, 280 mm], line([-360 mm, 420 mm]), spline([[-150 mm, 370 mm], [60 mm, 380 mm], [180 mm, 560 mm], [285 mm, 890 mm]]), line([365 mm, 890 mm]), spline([[330 mm, 640 mm], [240 mm, 280 mm]]))
+  }
+  seat = extrude(side_view, 480 mm)
+  // แอ่งรับลำตัว
+  sketch dish_plan on yz(-170 mm) {
+    dish = path([-370 mm, 500 mm], line([-370 mm, 385 mm]), spline([[-150 mm, 335 mm], [80 mm, 350 mm], [220 mm, 550 mm], [335 mm, 980 mm]]), line([200 mm, 1000 mm]))
+  }
+  dish = cut(dish_plan, from: -340 mm, depth: 340 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

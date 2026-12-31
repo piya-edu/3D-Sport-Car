@@ -1,0 +1,21 @@
+partdown 3
+part "พวงมาลัย" {
+  material "ABS"
+  color "#6a5d57"
+  made by injection_mold
+  frame hub = place(origin: [0, -420 mm, 690 mm], z: [0, 0.9, 0.436], x: [1, 0, 0])
+  sketch ring_plan on hub { ring_shape = circle(d: 340 mm) - circle(d: 290 mm) }
+  ring_body = extrude(ring_plan, 26 mm)
+  sketch spoke_plan on hub { spokes = rect(300 mm, 44 mm, corner: 8 mm) + circle(d: 100 mm) }
+  spokes = extrude(spoke_plan, 20 mm)
+  // แกนพวงมาลัย
+  sketch column_plan on hub { column = circle(d: 44 mm) }
+  column = extrude(column_plan, 260 mm, down: true)
+  // แผงหน้าปัด
+  sketch dash_plan on xz(600 mm) { dash = rect(600 mm, 140 mm, center: [0, 590 mm], corner: 60 mm) }
+  dash = extrude(dash_plan, 90 mm, down: true)
+  // ขารองรับแผงหน้าปัดบนฝาแบตเตอรี่
+  sketch leg_plan on xy(262 mm) { legs = repeat(rect(44 mm, 36 mm, corner: 8 mm), at: [[-190 mm, -555 mm], [190 mm, -555 mm]]) }
+  legs = extrude(leg_plan, 300 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

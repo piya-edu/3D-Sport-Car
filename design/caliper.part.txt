@@ -1,0 +1,12 @@
+partdown 3
+part "คาลิปเปอร์เบรก" {
+  material "6061-T6"
+  color "#e8694a"
+  made by machine
+  sketch plan on yz(-95 mm) { body = rect(74 mm, 170 mm, center: [158 mm, 0], corner: 14 mm) }
+  body = extrude(plan, 80 mm)
+  // ร่องคร่อมจานเบรก
+  sketch slot_plan on yz(-65 mm) { gap = circle(d: 358 mm) }
+  gap = cut(slot_plan, from: -34 mm, depth: 34 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

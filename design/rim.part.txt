@@ -1,0 +1,15 @@
+partdown 3
+part "ล้อ" {
+  material "6061-T6"
+  color "#f3e6cf"
+  made by machine
+  sketch half on xz {
+    barrel = polygon([[-108 mm, 232 mm], [-108 mm, 249 mm], [108 mm, 249 mm], [108 mm, 236 mm], [84 mm, 226 mm], [66 mm, 60 mm], [66 mm, 0], [-30 mm, 0], [-30 mm, 52 mm], [48 mm, 58 mm], [64 mm, 222 mm], [40 mm, 232 mm]])
+  }
+  barrel = revolve(half, axis: x)
+  // ช่องลมทรงใบพัด ระบายความร้อนเบรก
+  sketch vane_plan on yz(120 mm) { vane = spin(turn(slot(from: [105 mm, 0], to: [195 mm, 45 mm], width: 22 mm), 0 deg), count: 9) }
+  vanes = cut(vane_plan, depth: 90 mm)
+  frame axle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

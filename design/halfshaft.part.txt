@@ -1,0 +1,11 @@
+partdown 3
+part "เพลาขับ" {
+  material "1018 steel"
+  color "#8d959c"
+  made by machine
+  sketch half on xz {
+    shaft = polygon([[228 mm, 340 mm], [228 mm, 380 mm], [285 mm, 380 mm], [310 mm, 358 mm], [590 mm, 358 mm], [610 mm, 374 mm], [666 mm, 374 mm], [666 mm, 340 mm]])
+  }
+  shaft = revolve(half, axis: x, at: 340 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

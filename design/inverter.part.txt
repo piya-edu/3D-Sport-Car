@@ -1,0 +1,15 @@
+partdown 3
+part "อินเวอร์เตอร์" {
+  material "6061-T6"
+  color "#d9a441"
+  made by machine
+  sketch plan on xy(468 mm) { box = rect(360 mm, 210 mm, corner: 16 mm) }
+  box = extrude(plan, 76 mm)
+  // ครีบระบายความร้อน
+  sketch fin_plan on box.top { fins = repeat(rect(8 mm, 180 mm), at: row(from: [-150 mm, 0], to: [150 mm, 0], count: 14)) }
+  fins = extrude(fin_plan, 14 mm)
+  // ช่องต่อสายไฟแรงสูง
+  sketch port_plan on box.front { ports = repeat(circle(d: 34 mm), at: row(from: [-100 mm, 506 mm], to: [100 mm, 506 mm], count: 3)) }
+  ports = extrude(port_plan, 16 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

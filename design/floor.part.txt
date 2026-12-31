@@ -1,0 +1,14 @@
+partdown 3
+part "แผ่นพื้นเรียบใต้ท้องรถ" {
+  material "Carbon fiber composite" (density: 1600 kg/m3)
+  color "#d8c7a6"
+  made by layup
+  let inside_outline = [[0.0 mm, -406.0 mm], [121.5 mm, -405.9 mm], [242.6 mm, -403.7 mm], [362.7 mm, -394.0 mm], [480.5 mm, -365.0 mm], [576.9 mm, -295.0 mm], [619.5 mm, -182.8 mm], [625.9 mm, -62.3 mm], [619.9 mm, 58.3 mm], [563.2 mm, 164.4 mm], [468.4 mm, 238.8 mm], [358.2 mm, 287.0 mm], [240.5 mm, 316.7 mm], [120.1 mm, 331.9 mm], [-1.8 mm, 336.0 mm], [-121.1 mm, 331.9 mm], [-241.4 mm, 316.6 mm], [-359.0 mm, 286.8 mm], [-469.0 mm, 238.4 mm], [-563.7 mm, 163.9 mm], [-620.1 mm, 57.7 mm], [-625.9 mm, -64.4 mm], [-619.4 mm, -183.5 mm], [-576.6 mm, -295.3 mm], [-479.9 mm, -365.2 mm], [-361.9 mm, -394.1 mm], [-241.4 mm, -403.7 mm], [-119.0 mm, -405.9 mm], [0.0 mm, -406.0 mm]]
+  let inside_curves = plot(v, from: 0.004, to: 0.994, count: 30, at: placed(scaled(inside_outline, by: [sqrt((1 - cos(180 deg * v)) / 2) * sqrt(1 - (1 - cos(180 deg * v)) / 2) * sqrt(sqrt(1 - (1 - cos(180 deg * v)) / 2)) / 0.431, (sqrt((1 - cos(180 deg * v)) / 2) * sqrt(1 - (1 - cos(180 deg * v)) / 2) * sqrt(sqrt(1 - (1 - cos(180 deg * v)) / 2)) / 0.431 + 2 * sqrt((1 - cos(180 deg * v)) / 2) * sqrt(1 - (1 - cos(180 deg * v)) / 2)) / 2]), on: place(origin: [0 mm, -2336 mm + 4658 mm * (1 - cos(180 deg * v)) / 2, 430 mm], z: [0, -1, 0], x: [1, 0, 0])))
+  // พื้นเรียบช่วยให้ลมไหลใต้รถได้ดี
+  sketch plan on xy(120 mm) { plate = rect(1300 mm, 4700 mm) }
+  plate = extrude(plan, 14 mm)
+  // ขอบเข้ารูปกับโครงพื้นรถ
+  edge_cut = cut(sew: [inside_curves], outside: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

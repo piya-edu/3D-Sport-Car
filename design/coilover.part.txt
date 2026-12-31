@@ -1,0 +1,18 @@
+partdown 3
+part "โช้กอัพและสปริง" {
+  material "1018 steel"
+  color "#e0b23c"
+  bought
+  designation "โช้กอัพพร้อมสปริง ยาว 300 mm"
+  // แกนเอียงจากปีกนกล่างขึ้นไปหาโครงยึด
+  frame low = place(origin: [492 mm, -110 mm, 318 mm], z: [-0.65, 0, 0.76], x: [0, 1, 0])
+  sketch rod_plan on low { rod = circle(d: 26 mm) }
+  rod = extrude(rod_plan, 300 mm)
+  sketch can_plan on low { can = circle(d: 44 mm) }
+  can = extrude(can_plan, 150 mm)
+  sketch seat_plan on low { seat = circle(d: 76 mm) }
+  low_seat = extrude(seat_plan, 8 mm, from: 40 mm)
+  high_seat = extrude(seat_plan, 8 mm, from: 262 mm)
+  coil = tube(along: helix(d: 60 mm, pitch: 26 mm, turns: 8.2, about: place(origin: [492 mm - 0.65 * 47 mm, -110 mm, 318 mm + 0.76 * 47 mm], z: [-0.65, 0, 0.76], x: [0, 1, 0])), d: 10 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

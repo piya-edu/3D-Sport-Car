@@ -1,0 +1,467 @@
+{
+ "title": "Build it",
+ "about": "ประกอบรถทีละขั้น เพื่อเรียนรู้หน้าที่ของแต่ละชิ้น",
+ "show": "build",
+ "format": "4.163",
+ "buy": [],
+ "tools": [],
+ "inputs": [],
+ "flexible": [
+  "front_cradle",
+  "rear_cradle"
+ ],
+ "steps": [
+  {
+   "title": "วางโครงพื้นรถ",
+   "note": "โครงพื้นเป็นฐานให้ชิ้นส่วนทุกชิ้น\nชวนคิด: เหตุใดรถไฟฟ้าจึงใช้พื้นเรียบทั้งคัน",
+   "moves": [
+    {
+     "on": "tub",
+     "up": "+z"
+    }
+   ]
+  },
+  {
+   "title": "ติดแผ่นพื้นเรียบใต้ท้องรถ",
+   "note": "แผ่นเรียบช่วยให้อากาศใต้รถไหลราบเรียบ จึงลดแรงต้าน",
+   "moves": [
+    {
+     "add": "floor",
+     "on": "tub",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "วางถาดแบตเตอรี่กลางรถ",
+   "note": "ถาดอยู่ต่ำและอยู่ระหว่างล้อหน้ากับล้อหลัง จุดศูนย์ถ่วงจึงต่ำ",
+   "moves": [
+    {
+     "add": "battery_tray",
+     "on": "floor",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "ใส่โมดูลแบตเตอรี่หกชุด",
+   "note": "ของจริงมีไฟฟ้าแรงดันสูงที่ทำให้เสียชีวิตได้ ห้ามเปิดหรือสัมผัส\nในแบบจำลอง โมดูลทั้งหกมีน้ำหนักรวม {modules.mass as mass}",
+   "moves": [
+    {
+     "add": "modules",
+     "on": "battery_tray",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "ปิดฝาแบตเตอรี่",
+   "note": "ฝามีสันเพื่อเพิ่มความแข็ง\nชวนคิด: แบตเตอรี่ต้องกันน้ำและกันกระแทกเพราะอะไร",
+   "moves": [
+    {
+     "add": "battery_lid",
+     "on": "battery_tray",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "ใส่มอเตอร์และเฟืองทดด้านหน้า",
+   "note": "มอเตอร์เปลี่ยนไฟฟ้าเป็นการหมุน\nเฟืองทดลดรอบและเพิ่มแรงบิดก่อนส่งไปที่ล้อ\nโครงของจริงต้องถอดแผ่นข้างได้หนึ่งแผ่นจึงจะใส่ได้",
+   "moves": [
+    {
+     "add": "front_motor",
+     "on": "front_cradle",
+     "from": "+z"
+    },
+    {
+     "add": "front_gearbox",
+     "on": "front_motor",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "วางชุดขับเคลื่อนด้านหน้าลงบนพื้นรถ",
+   "note": "โครงนี้รับมอเตอร์และช่วงล่างด้านหน้า",
+   "moves": [
+    {
+     "add": "front_cradle",
+     "on": "floor",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "ใส่มอเตอร์และเฟืองทดด้านหลัง",
+   "note": "มอเตอร์เปลี่ยนไฟฟ้าเป็นการหมุน\nเฟืองทดลดรอบและเพิ่มแรงบิดก่อนส่งไปที่ล้อ\nโครงของจริงต้องถอดแผ่นข้างได้หนึ่งแผ่นจึงจะใส่ได้",
+   "moves": [
+    {
+     "add": "rear_motor",
+     "on": "rear_cradle",
+     "from": "+z"
+    },
+    {
+     "add": "rear_gearbox",
+     "on": "rear_motor",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "วางชุดขับเคลื่อนด้านหลังลงบนพื้นรถ",
+   "note": "โครงนี้รับมอเตอร์และช่วงล่างด้านหลัง",
+   "moves": [
+    {
+     "add": "rear_cradle",
+     "on": "floor",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "ติดเครื่องชาร์จและอินเวอร์เตอร์",
+   "note": "เครื่องชาร์จเปลี่ยนไฟบ้านกระแสสลับเป็นกระแสตรงเพื่อเก็บในแบตเตอรี่\nอินเวอร์เตอร์เปลี่ยนกระแสตรงกลับเป็นกระแสสลับให้มอเตอร์",
+   "moves": [
+    {
+     "add": "charger",
+     "on": "front_cradle",
+     "from": "+z"
+    },
+    {
+     "add": "inverter",
+     "on": "rear_cradle",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "ต่อเพลาขับทั้งสี่",
+   "note": "เพลาขับส่งการหมุนจากเฟืองทดไปยังล้อแต่ละข้าง",
+   "moves": [
+    {
+     "add": "front_left_halfshaft",
+     "on": "front_cradle",
+     "from": "+x"
+    },
+    {
+     "add": "front_right_halfshaft",
+     "on": "front_cradle",
+     "from": "-x"
+    },
+    {
+     "add": "rear_left_halfshaft",
+     "on": "rear_cradle",
+     "from": "+x"
+    },
+    {
+     "add": "rear_right_halfshaft",
+     "on": "rear_cradle",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "ติดปีกนกล่างและปีกนกบน",
+   "note": "ปีกนกคู่บนล่างคุมให้ล้อตั้งตรงขณะยุบตัว",
+   "moves": [
+    {
+     "add": "front_left_lower_arm",
+     "on": "front_cradle",
+     "from": "+x"
+    },
+    {
+     "add": "front_right_lower_arm",
+     "on": "front_cradle",
+     "from": "-x"
+    },
+    {
+     "add": "rear_left_lower_arm",
+     "on": "rear_cradle",
+     "from": "+x"
+    },
+    {
+     "add": "rear_right_lower_arm",
+     "on": "rear_cradle",
+     "from": "-x"
+    },
+    {
+     "add": "front_left_upper_arm",
+     "on": "front_cradle",
+     "from": "+x"
+    },
+    {
+     "add": "front_right_upper_arm",
+     "on": "front_cradle",
+     "from": "-x"
+    },
+    {
+     "add": "rear_left_upper_arm",
+     "on": "rear_cradle",
+     "from": "+x"
+    },
+    {
+     "add": "rear_right_upper_arm",
+     "on": "rear_cradle",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "ใส่โช้กอัพและสปริง",
+   "note": "สปริงของจริงมีแรงอัดสูงและดีดใส่คนได้ ต้องให้ช่างถอดประกอบ\nสปริงรับน้ำหนัก ส่วนโช้กอัพหยุดการเด้ง",
+   "moves": [
+    {
+     "add": "front_left_coilover",
+     "on": "front_left_lower_arm",
+     "from": "+z"
+    },
+    {
+     "add": "front_right_coilover",
+     "on": "front_right_lower_arm",
+     "from": "+z"
+    },
+    {
+     "add": "rear_left_coilover",
+     "on": "rear_left_lower_arm",
+     "from": "+z"
+    },
+    {
+     "add": "rear_right_coilover",
+     "on": "rear_right_lower_arm",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "ติดดุมล้อ",
+   "note": "ดุมล้อเชื่อมปีกนก เพลาขับ และล้อเข้าด้วยกัน",
+   "moves": [
+    {
+     "add": "front_left_upright",
+     "on": "front_left_lower_arm",
+     "from": "+x"
+    },
+    {
+     "add": "front_right_upright",
+     "on": "front_right_lower_arm",
+     "from": "-x"
+    },
+    {
+     "add": "rear_left_upright",
+     "on": "rear_left_lower_arm",
+     "from": "+x"
+    },
+    {
+     "add": "rear_right_upright",
+     "on": "rear_right_lower_arm",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "ใส่จานเบรกและคาลิปเปอร์",
+   "note": "คาลิปเปอร์หนีบจานเบรกเพื่อหยุดรถ\nมอเตอร์ยังช่วยหน่วงรถและส่งไฟกลับแบตเตอรี่ได้ด้วย",
+   "moves": [
+    {
+     "add": "front_left_brake_disc",
+     "on": "front_left_upright",
+     "from": "+x"
+    },
+    {
+     "add": "front_right_brake_disc",
+     "on": "front_right_upright",
+     "from": "-x"
+    },
+    {
+     "add": "rear_left_brake_disc",
+     "on": "rear_left_upright",
+     "from": "+x"
+    },
+    {
+     "add": "rear_right_brake_disc",
+     "on": "rear_right_upright",
+     "from": "-x"
+    },
+    {
+     "add": "front_left_caliper",
+     "on": "front_left_upright",
+     "from": "+y"
+    },
+    {
+     "add": "front_right_caliper",
+     "on": "front_right_upright",
+     "from": "+y"
+    },
+    {
+     "add": "rear_left_caliper",
+     "on": "rear_left_upright",
+     "from": "+y"
+    },
+    {
+     "add": "rear_right_caliper",
+     "on": "rear_right_upright",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "สวมยางเข้ากับล้อ",
+   "note": "ของจริงใช้เครื่องถอดใส่ยาง",
+   "moves": [
+    {
+     "add": "front_left_tire",
+     "on": "front_left_rim",
+     "from": "+x"
+    },
+    {
+     "add": "front_right_tire",
+     "on": "front_right_rim",
+     "from": "-x"
+    },
+    {
+     "add": "rear_left_tire",
+     "on": "rear_left_rim",
+     "from": "+x"
+    },
+    {
+     "add": "rear_right_tire",
+     "on": "rear_right_rim",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "ใส่ล้อทั้งสี่",
+   "note": "ชวนคิด: ล้อสองข้างหมุนเท่ากันหรือไม่ขณะรถเลี้ยว",
+   "moves": [
+    {
+     "add": "front_left_rim",
+     "on": "front_left_brake_disc",
+     "from": "+x"
+    },
+    {
+     "add": "front_right_rim",
+     "on": "front_right_brake_disc",
+     "from": "-x"
+    },
+    {
+     "add": "rear_left_rim",
+     "on": "rear_left_brake_disc",
+     "from": "+x"
+    },
+    {
+     "add": "rear_right_rim",
+     "on": "rear_right_brake_disc",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "ติดหม้อน้ำด้านหน้า",
+   "note": "หม้อน้ำระบายความร้อนให้แบตเตอรี่ มอเตอร์ และอินเวอร์เตอร์",
+   "moves": [
+    {
+     "add": "radiator",
+     "on": "floor",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "ใส่ที่นั่งและพวงมาลัย",
+   "note": "ที่นั่งและขาแผงหน้าปัดวางอยู่บนฝาแบตเตอรี่ จึงยกขึ้นพร้อมฝาได้",
+   "moves": [
+    {
+     "add": "seat",
+     "on": "battery_lid",
+     "from": "+z"
+    },
+    {
+     "add": "steering",
+     "on": "battery_lid",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "ประกอบหลังคาและครีบท้าย",
+   "note": "ครีบท้ายช่วยให้รถทรงตัวเมื่อวิ่งเร็ว",
+   "moves": [
+    {
+     "add": "canopy",
+     "on": "body",
+     "from": "-z"
+    },
+    {
+     "add": "fin",
+     "on": "body",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "ติดซุ้มล้อทั้งสี่",
+   "note": "ซุ้มล้อหลังปิดล้อไว้เพื่อลดอากาศปั่นป่วน",
+   "moves": [
+    {
+     "add": "fender_front_left",
+     "on": "body",
+     "from": "+x"
+    },
+    {
+     "add": "fender_front_right",
+     "on": "body",
+     "from": "-x"
+    },
+    {
+     "add": "fender_rear_left",
+     "on": "body",
+     "from": "+x"
+    },
+    {
+     "add": "fender_rear_right",
+     "on": "body",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "ใส่ไฟหน้าและไฟท้าย",
+   "note": "ไฟหน้าอยู่ที่ซุ้มล้อหน้า ไฟท้ายอยู่ที่ซุ้มล้อหลัง",
+   "moves": [
+    {
+     "add": "headlamp_left",
+     "on": "fender_front_left",
+     "from": "-y"
+    },
+    {
+     "add": "headlamp_right",
+     "on": "fender_front_right",
+     "from": "-y"
+    },
+    {
+     "add": "taillamp_left",
+     "on": "fender_rear_left",
+     "from": "+y"
+    },
+    {
+     "add": "taillamp_right",
+     "on": "fender_rear_right",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "ครอบตัวถังลงบนรถ",
+   "note": "ของจริงใช้เครนและผู้ช่วยหลายคน\nทบทวน: ไล่เส้นทางพลังงานจากแบตเตอรี่ไปถึงล้อ",
+   "moves": [
+    {
+     "add": "body",
+     "on": "tub",
+     "from": "+z"
+    }
+   ]
+  }
+ ]
+}

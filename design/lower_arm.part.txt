@@ -1,0 +1,15 @@
+partdown 3
+part "ปีกนกล่าง" {
+  material "6061-T6"
+  color "#b9c0c6"
+  made by forge
+  sketch plan on xy(272 mm) {
+    front_leg = slot(from: [246 mm, -160 mm], to: [660 mm, 0], width: 32 mm)
+    rear_leg = slot(from: [246 mm, 160 mm], to: [660 mm, 0], width: 32 mm)
+    pad = slot(from: [500 mm, -40 mm], to: [500 mm, -110 mm], width: 54 mm)
+  }
+  arm = extrude(plan, 26 mm)
+  // ปลายด้านล้อแนบดุมล้อ
+  end_cut = cut(above: yz(668 mm))
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

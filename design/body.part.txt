@@ -1,0 +1,30 @@
+partdown 3
+part "ตัวถังส่วนบน" {
+  material "Carbon fiber composite" (density: 1600 kg/m3)
+  color "#e8694a"
+  made by layup
+  let hull_outline = [[0.0 mm, -420.0 mm], [126.8 mm, -419.8 mm], [249.3 mm, -417.6 mm], [373.3 mm, -407.3 mm], [493.3 mm, -376.7 mm], [591.3 mm, -303.2 mm], [633.5 mm, -187.7 mm], [639.9 mm, -62.3 mm], [633.8 mm, 60.7 mm], [577.1 mm, 169.8 mm], [480.8 mm, 247.6 mm], [367.0 mm, 298.7 mm], [246.8 mm, 329.8 mm], [123.8 mm, 345.7 mm], [-1.8 mm, 350.0 mm], [-124.9 mm, 345.6 mm], [-247.7 mm, 329.6 mm], [-367.8 mm, 298.5 mm], [-481.4 mm, 247.2 mm], [-577.5 mm, 169.3 mm], [-633.9 mm, 60.1 mm], [-639.9 mm, -64.5 mm], [-633.4 mm, -188.4 mm], [-591.0 mm, -303.6 mm], [-492.8 mm, -376.9 mm], [-372.5 mm, -407.4 mm], [-248.1 mm, -417.6 mm], [-124.2 mm, -419.9 mm], [0.0 mm, -420.0 mm]]
+  let hull_curves = plot(v, from: 0.004, to: 0.994, count: 30, at: placed(scaled(hull_outline, by: [sqrt((1 - cos(180 deg * v)) / 2) * sqrt(1 - (1 - cos(180 deg * v)) / 2) * sqrt(sqrt(1 - (1 - cos(180 deg * v)) / 2)) / 0.431, (sqrt((1 - cos(180 deg * v)) / 2) * sqrt(1 - (1 - cos(180 deg * v)) / 2) * sqrt(sqrt(1 - (1 - cos(180 deg * v)) / 2)) / 0.431 + 2 * sqrt((1 - cos(180 deg * v)) / 2) * sqrt(1 - (1 - cos(180 deg * v)) / 2)) / 2]), on: place(origin: [0 mm, -2350 mm + 4700 mm * (1 - cos(180 deg * v)) / 2, 430 mm], z: [0, -1, 0], x: [1, 0, 0])))
+  let inside_outline = [[0.0 mm, -406.0 mm], [121.5 mm, -405.9 mm], [242.6 mm, -403.7 mm], [362.7 mm, -394.0 mm], [480.5 mm, -365.0 mm], [576.9 mm, -295.0 mm], [619.5 mm, -182.8 mm], [625.9 mm, -62.3 mm], [619.9 mm, 58.3 mm], [563.2 mm, 164.4 mm], [468.4 mm, 238.8 mm], [358.2 mm, 287.0 mm], [240.5 mm, 316.7 mm], [120.1 mm, 331.9 mm], [-1.8 mm, 336.0 mm], [-121.1 mm, 331.9 mm], [-241.4 mm, 316.6 mm], [-359.0 mm, 286.8 mm], [-469.0 mm, 238.4 mm], [-563.7 mm, 163.9 mm], [-620.1 mm, 57.7 mm], [-625.9 mm, -64.4 mm], [-619.4 mm, -183.5 mm], [-576.6 mm, -295.3 mm], [-479.9 mm, -365.2 mm], [-361.9 mm, -394.1 mm], [-241.4 mm, -403.7 mm], [-119.0 mm, -405.9 mm], [0.0 mm, -406.0 mm]]
+  let inside_curves = plot(v, from: 0.004, to: 0.994, count: 30, at: placed(scaled(inside_outline, by: [sqrt((1 - cos(180 deg * v)) / 2) * sqrt(1 - (1 - cos(180 deg * v)) / 2) * sqrt(sqrt(1 - (1 - cos(180 deg * v)) / 2)) / 0.431, (sqrt((1 - cos(180 deg * v)) / 2) * sqrt(1 - (1 - cos(180 deg * v)) / 2) * sqrt(sqrt(1 - (1 - cos(180 deg * v)) / 2)) / 0.431 + 2 * sqrt((1 - cos(180 deg * v)) / 2) * sqrt(1 - (1 - cos(180 deg * v)) / 2)) / 2]), on: place(origin: [0 mm, -2336 mm + 4658 mm * (1 - cos(180 deg * v)) / 2, 430 mm], z: [0, -1, 0], x: [1, 0, 0])))
+  let bubble_outline = [[0.0 mm, -160.0 mm], [87.2 mm, -159.5 mm], [174.4 mm, -155.6 mm], [260.3 mm, -144.2 mm], [342.5 mm, -117.0 mm], [398.7 mm, -54.1 mm], [403.5 mm, 33.2 mm], [396.1 mm, 119.8 mm], [377.7 mm, 204.6 mm], [346.7 mm, 285.2 mm], [301.5 mm, 359.3 mm], [241.3 mm, 422.5 mm], [168.7 mm, 469.0 mm], [86.2 mm, 496.3 mm], [-1.1 mm, 504.0 mm], [-86.8 mm, 496.1 mm], [-169.3 mm, 468.7 mm], [-241.8 mm, 422.0 mm], [-301.9 mm, 358.7 mm], [-347.0 mm, 284.5 mm], [-377.9 mm, 203.9 mm], [-396.2 mm, 119.0 mm], [-403.6 mm, 32.3 mm], [-398.6 mm, -54.4 mm], [-342.2 mm, -117.1 mm], [-259.8 mm, -144.3 mm], [-173.7 mm, -155.6 mm], [-86.3 mm, -159.5 mm], [0.0 mm, -160.0 mm]]
+  let bubble_curves = plot(v, from: 0.004, to: 0.994, count: 30, at: placed(scaled(bubble_outline, by: [sqrt((1 - cos(180 deg * v)) / 2) * sqrt(1 - (1 - cos(180 deg * v)) / 2) * sqrt(sqrt(1 - (1 - cos(180 deg * v)) / 2)) / 0.431, sqrt((1 - cos(180 deg * v)) / 2) * sqrt(1 - (1 - cos(180 deg * v)) / 2) * sqrt(sqrt(1 - (1 - cos(180 deg * v)) / 2)) / 0.431]), on: place(origin: [0 mm, -804 mm + 1962 mm * (1 - cos(180 deg * v)) / 2, 600 mm], z: [0, -1, 0], x: [1, 0, 0])))
+  // ผิวนอกทรงหยดน้ำเพื่อลดแรงต้านอากาศ
+  skin_form = sew([hull_curves])
+  // คว้านภายในให้เหลือผนังบาง
+  hollow = cut(sew: [inside_curves])
+  // ช่องสำหรับห้องโดยสาร
+  cabin_opening = cut(sew: [bubble_curves])
+  // แนวแยกกับโครงพื้น
+  parting = cut(below: xy(260 mm))
+  // ช่องให้ปีกนกและเพลาขับผ่านออกไปหาล้อ
+  sketch arm_plan on yz {
+    front_gap = rect(480 mm, 400 mm, center: [-1400 mm, 350 mm], corner: 60 mm)
+    rear_gap = rect(480 mm, 400 mm, center: [1350 mm, 350 mm], corner: 60 mm)
+  }
+  arm_gaps = cut(arm_plan)
+  // ช่องรับลมไปหม้อน้ำ
+  sketch mouth_plan on xz(2400 mm) { mouth = slot(from: [-150 mm, 345 mm], to: [150 mm, 345 mm], width: 80 mm) }
+  mouth = cut(mouth_plan, depth: 320 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

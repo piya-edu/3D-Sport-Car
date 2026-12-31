@@ -1,0 +1,16 @@
+partdown 3
+part "ครีบท้าย" {
+  material "Carbon fiber composite" (density: 1600 kg/m3)
+  color "#f3e6cf"
+  made by layup
+  let hull_outline = [[0.0 mm, -420.0 mm], [126.8 mm, -419.8 mm], [249.3 mm, -417.6 mm], [373.3 mm, -407.3 mm], [493.3 mm, -376.7 mm], [591.3 mm, -303.2 mm], [633.5 mm, -187.7 mm], [639.9 mm, -62.3 mm], [633.8 mm, 60.7 mm], [577.1 mm, 169.8 mm], [480.8 mm, 247.6 mm], [367.0 mm, 298.7 mm], [246.8 mm, 329.8 mm], [123.8 mm, 345.7 mm], [-1.8 mm, 350.0 mm], [-124.9 mm, 345.6 mm], [-247.7 mm, 329.6 mm], [-367.8 mm, 298.5 mm], [-481.4 mm, 247.2 mm], [-577.5 mm, 169.3 mm], [-633.9 mm, 60.1 mm], [-639.9 mm, -64.5 mm], [-633.4 mm, -188.4 mm], [-591.0 mm, -303.6 mm], [-492.8 mm, -376.9 mm], [-372.5 mm, -407.4 mm], [-248.1 mm, -417.6 mm], [-124.2 mm, -419.9 mm], [0.0 mm, -420.0 mm]]
+  let hull_curves = plot(v, from: 0.004, to: 0.994, count: 30, at: placed(scaled(hull_outline, by: [sqrt((1 - cos(180 deg * v)) / 2) * sqrt(1 - (1 - cos(180 deg * v)) / 2) * sqrt(sqrt(1 - (1 - cos(180 deg * v)) / 2)) / 0.431, (sqrt((1 - cos(180 deg * v)) / 2) * sqrt(1 - (1 - cos(180 deg * v)) / 2) * sqrt(sqrt(1 - (1 - cos(180 deg * v)) / 2)) / 0.431 + 2 * sqrt((1 - cos(180 deg * v)) / 2) * sqrt(1 - (1 - cos(180 deg * v)) / 2)) / 2]), on: place(origin: [0 mm, -2350 mm + 4700 mm * (1 - cos(180 deg * v)) / 2, 430 mm], z: [0, -1, 0], x: [1, 0, 0])))
+  // ช่วยให้รถทรงตัวตรงที่ความเร็วสูง
+  sketch side_view on yz(-13 mm) {
+    fin = path([1230 mm, 560 mm], line([1230 mm, 660 mm]), spline([[1500 mm, 760 mm], [1800 mm, 890 mm], [2180 mm, 985 mm]]), line([2330 mm, 985 mm]), line([2200 mm, 540 mm]))
+  }
+  blade = extrude(side_view, 26 mm)
+  // ตัดโคนให้แนบกับผิวตัวถัง
+  foot = cut(sew: [hull_curves])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

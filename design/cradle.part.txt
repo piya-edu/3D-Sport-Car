@@ -1,0 +1,15 @@
+partdown 3
+part "โครงยึดมอเตอร์และช่วงล่าง" {
+  material "6061-T6"
+  color "#8d959c"
+  made by machine
+  sketch base_plan on xy(190 mm) { plate = rect(450 mm, 380 mm, corner: 30 mm) - rect(260 mm, 200 mm, corner: 30 mm) }
+  plate = extrude(base_plan, 16 mm)
+  // แผ่นข้างรับมอเตอร์ ปีกนก และโช้กอัพ
+  sketch side_view on yz(205 mm) {
+    wall = polygon([[-185 mm, 192 mm], [185 mm, 192 mm], [150 mm, 480 mm], [-60 mm, 490 mm], [-80 mm, 585 mm], [-140 mm, 585 mm], [-165 mm, 480 mm]], corner: 18 mm) - circle(d: 110 mm, center: [0, 340 mm]) - circle(d: 60 mm, center: [105 mm, 400 mm])
+  }
+  right_wall = extrude(side_view, 18 mm)
+  left_wall = mirror(right_wall, across: yz)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

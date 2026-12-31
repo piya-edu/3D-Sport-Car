@@ -1,0 +1,16 @@
+partdown 3
+part "มอเตอร์ไฟฟ้า" {
+  material "6061-T6"
+  color "#5b86a8"
+  made by machine
+  sketch shell_plan on yz(-203 mm) { can = circle(d: 236 mm, center: [0, 340 mm]) }
+  can = extrude(shell_plan, 262 mm)
+  // ครีบระบายความร้อน
+  sketch ring_plan on yz(-180 mm) { ring_shape = circle(d: 250 mm, center: [0, 340 mm]) }
+  fins = extrude(ring_plan, 9 mm)
+  more_fins = repeat(fins, count: 12, by: [19 mm, 0, 0])
+  // เพลาส่งกำลัง
+  sketch shaft_plan on yz(-226 mm) { shaft = circle(d: 50 mm, center: [0, 340 mm]) }
+  shaft = extrude(shaft_plan, 30 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

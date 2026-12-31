@@ -1,0 +1,12 @@
+partdown 3
+part "จานเบรก" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#8b8f92"
+  made by machine
+  sketch plan on yz(-62 mm) { disc = circle(d: 350 mm) - circle(d: 77 mm) }
+  disc = extrude(plan, 28 mm)
+  // รูระบายความร้อน
+  sketch hole_plan on yz(-62 mm) { holes = repeat(circle(d: 10 mm), at: ring(center: [0, 0], d: 300 mm, count: 24)) + repeat(circle(d: 10 mm), at: ring(center: [0, 0], d: 250 mm, count: 24, start: 7.5 deg)) }
+  holes = cut(hole_plan)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

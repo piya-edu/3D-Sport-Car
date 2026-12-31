@@ -1,0 +1,11 @@
+partdown 3
+part "ดุมล้อ" {
+  material "6061-T6"
+  color "#b9c0c6"
+  made by machine
+  sketch plate_plan on yz(-130 mm) { plate = slot(from: [0, -90 mm], to: [0, 135 mm], width: 110 mm) + rect(170 mm, 80 mm, center: [115 mm, 0], corner: 12 mm) }
+  plate = extrude(plate_plan, 34 mm)
+  sketch stub_plan on yz(-98 mm) { stub = circle(d: 76 mm) }
+  stub = extrude(stub_plan, 66 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

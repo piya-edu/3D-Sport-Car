@@ -1,0 +1,25 @@
+partdown 3
+part "ซุ้มล้อหลังแบบปิด" {
+  material "Carbon fiber composite" (density: 1600 kg/m3)
+  color "#e8694a"
+  made by layup
+  let pod_outline = [[0.0 mm, -420.0 mm], [72.9 mm, -417.1 mm], [134.8 mm, -382.2 mm], [163.5 mm, -315.6 mm], [174.6 mm, -243.9 mm], [178.8 mm, -171.0 mm], [179.9 mm, -97.0 mm], [180.0 mm, -23.5 mm], [179.5 mm, 48.0 mm], [175.7 mm, 120.9 mm], [166.2 mm, 193.1 mm], [148.7 mm, 263.8 mm], [119.1 mm, 329.7 mm], [69.5 mm, 382.5 mm], [-0.8 mm, 400.0 mm], [-69.8 mm, 382.3 mm], [-119.3 mm, 329.4 mm], [-148.8 mm, 263.3 mm], [-166.3 mm, 192.5 mm], [-175.7 mm, 120.3 mm], [-179.6 mm, 47.2 mm], [-180.0 mm, -28.8 mm], [-179.9 mm, -98.5 mm], [-178.7 mm, -171.8 mm], [-174.6 mm, -244.4 mm], [-163.4 mm, -316.0 mm], [-134.6 mm, -382.4 mm], [-72.6 mm, -417.2 mm], [0.0 mm, -420.0 mm]]
+  let pod_curves = plot(v, from: 0.004, to: 0.994, count: 30, at: placed(scaled(pod_outline, by: [sqrt((1 - cos(180 deg * v)) / 2) * sqrt(1 - (1 - cos(180 deg * v)) / 2) * sqrt(sqrt(1 - (1 - cos(180 deg * v)) / 2)) / 0.431, (sqrt((1 - cos(180 deg * v)) / 2) * sqrt(1 - (1 - cos(180 deg * v)) / 2) * sqrt(sqrt(1 - (1 - cos(180 deg * v)) / 2)) / 0.431 + 2 * sqrt((1 - cos(180 deg * v)) / 2) * sqrt(1 - (1 - cos(180 deg * v)) / 2)) / 2]), on: place(origin: [800 mm, 560 mm + 1780 mm * (1 - cos(180 deg * v)) / 2, 430 mm], z: [0, -1, 0], x: [1, 0, 0])))
+  let inside_outline = [[0.0 mm, -406.0 mm], [69.8 mm, -402.8 mm], [126.4 mm, -366.4 mm], [151.5 mm, -301.9 mm], [161.3 mm, -232.7 mm], [164.9 mm, -163.0 mm], [165.9 mm, -93.8 mm], [166.0 mm, -22.8 mm], [165.6 mm, 45.5 mm], [162.2 mm, 114.8 mm], [153.7 mm, 184.2 mm], [137.9 mm, 251.9 mm], [111.1 mm, 315.9 mm], [65.9 mm, 367.9 mm], [-0.8 mm, 386.0 mm], [-66.1 mm, 367.7 mm], [-111.3 mm, 315.6 mm], [-138.1 mm, 251.4 mm], [-153.7 mm, 183.6 mm], [-162.2 mm, 114.2 mm], [-165.6 mm, 44.7 mm], [-166.0 mm, -27.9 mm], [-165.9 mm, -95.2 mm], [-164.9 mm, -163.7 mm], [-161.3 mm, -233.2 mm], [-151.4 mm, -302.3 mm], [-126.3 mm, -366.6 mm], [-69.4 mm, -402.9 mm], [0.0 mm, -406.0 mm]]
+  let inside_curves = plot(v, from: 0.004, to: 0.994, count: 30, at: placed(scaled(inside_outline, by: [sqrt((1 - cos(180 deg * v)) / 2) * sqrt(1 - (1 - cos(180 deg * v)) / 2) * sqrt(sqrt(1 - (1 - cos(180 deg * v)) / 2)) / 0.431, (sqrt((1 - cos(180 deg * v)) / 2) * sqrt(1 - (1 - cos(180 deg * v)) / 2) * sqrt(sqrt(1 - (1 - cos(180 deg * v)) / 2)) / 0.431 + 2 * sqrt((1 - cos(180 deg * v)) / 2) * sqrt(1 - (1 - cos(180 deg * v)) / 2)) / 2]), on: place(origin: [800 mm, 574 mm + 1738 mm * (1 - cos(180 deg * v)) / 2, 430 mm], z: [0, -1, 0], x: [1, 0, 0])))
+  let hull_outline = [[0.0 mm, -420.0 mm], [126.8 mm, -419.8 mm], [249.3 mm, -417.6 mm], [373.3 mm, -407.3 mm], [493.3 mm, -376.7 mm], [591.3 mm, -303.2 mm], [633.5 mm, -187.7 mm], [639.9 mm, -62.3 mm], [633.8 mm, 60.7 mm], [577.1 mm, 169.8 mm], [480.8 mm, 247.6 mm], [367.0 mm, 298.7 mm], [246.8 mm, 329.8 mm], [123.8 mm, 345.7 mm], [-1.8 mm, 350.0 mm], [-124.9 mm, 345.6 mm], [-247.7 mm, 329.6 mm], [-367.8 mm, 298.5 mm], [-481.4 mm, 247.2 mm], [-577.5 mm, 169.3 mm], [-633.9 mm, 60.1 mm], [-639.9 mm, -64.5 mm], [-633.4 mm, -188.4 mm], [-591.0 mm, -303.6 mm], [-492.8 mm, -376.9 mm], [-372.5 mm, -407.4 mm], [-248.1 mm, -417.6 mm], [-124.2 mm, -419.9 mm], [0.0 mm, -420.0 mm]]
+  let hull_curves = plot(v, from: 0.004, to: 0.994, count: 30, at: placed(scaled(hull_outline, by: [sqrt((1 - cos(180 deg * v)) / 2) * sqrt(1 - (1 - cos(180 deg * v)) / 2) * sqrt(sqrt(1 - (1 - cos(180 deg * v)) / 2)) / 0.431, (sqrt((1 - cos(180 deg * v)) / 2) * sqrt(1 - (1 - cos(180 deg * v)) / 2) * sqrt(sqrt(1 - (1 - cos(180 deg * v)) / 2)) / 0.431 + 2 * sqrt((1 - cos(180 deg * v)) / 2) * sqrt(1 - (1 - cos(180 deg * v)) / 2)) / 2]), on: place(origin: [0 mm, -2350 mm + 4700 mm * (1 - cos(180 deg * v)) / 2, 430 mm], z: [0, -1, 0], x: [1, 0, 0])))
+  // ก้านรูปปีกยึดซุ้มล้อกับตัวถัง
+  sketch blade_plan on yz(250 mm) { blade = ellipse(620 mm, 46 mm, center: [1330 mm, 610 mm]) }
+  blade = extrude(blade_plan, 405 mm)
+  blade_foot = cut(sew: [hull_curves])
+  // ซุ้มล้อทรงหยดน้ำแยกจากตัวถัง
+  pod_form = sew([pod_curves])
+  hollow = cut(sew: [inside_curves])
+  // ขอบล่างของซุ้มล้อ
+  rim_cut = cut(below: xy(185 mm))
+  // ช่องด้านในให้ปีกนกผ่าน
+  sketch arm_plan on yz(560 mm) { gap = rect(330 mm, 400 mm, center: [1350 mm, 330 mm], corner: 60 mm) }
+  arm_gap = cut(arm_plan, from: -200 mm, depth: 200 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

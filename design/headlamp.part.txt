@@ -1,0 +1,17 @@
+partdown 3
+part "ไฟหน้า" {
+  material "Polycarbonate" (density: 1200 kg/m3)
+  color "#fff6d8"
+  made by injection_mold
+  let outer_outline = [[0.0 mm, -425.0 mm], [74.3 mm, -422.2 mm], [137.6 mm, -387.9 mm], [167.7 mm, -320.8 mm], [179.4 mm, -247.4 mm], [183.7 mm, -173.8 mm], [184.9 mm, -99.6 mm], [185.0 mm, -23.8 mm], [184.5 mm, 48.6 mm], [180.6 mm, 122.5 mm], [170.7 mm, 196.0 mm], [152.6 mm, 267.5 mm], [121.8 mm, 334.8 mm], [70.9 mm, 387.6 mm], [-0.9 mm, 405.0 mm], [-71.2 mm, 387.4 mm], [-122.0 mm, 334.5 mm], [-152.8 mm, 267.0 mm], [-170.8 mm, 195.5 mm], [-180.6 mm, 121.8 mm], [-184.5 mm, 47.8 mm], [-185.0 mm, -29.2 mm], [-184.9 mm, -101.0 mm], [-183.7 mm, -174.6 mm], [-179.4 mm, -247.9 mm], [-167.6 mm, -321.2 mm], [-137.4 mm, -388.1 mm], [-73.9 mm, -422.3 mm], [0.0 mm, -425.0 mm]]
+  let outer_curves = plot(v, from: 0.004, to: 0.994, count: 30, at: placed(scaled(outer_outline, by: [sqrt((1 - cos(180 deg * v)) / 2) * sqrt(1 - (1 - cos(180 deg * v)) / 2) * sqrt(sqrt(1 - (1 - cos(180 deg * v)) / 2)) / 0.431, (sqrt((1 - cos(180 deg * v)) / 2) * sqrt(1 - (1 - cos(180 deg * v)) / 2) * sqrt(sqrt(1 - (1 - cos(180 deg * v)) / 2)) / 0.431 + 2 * sqrt((1 - cos(180 deg * v)) / 2) * sqrt(1 - (1 - cos(180 deg * v)) / 2)) / 2]), on: place(origin: [800 mm, -2135 mm + 1565 mm * (1 - cos(180 deg * v)) / 2, 430 mm], z: [0, -1, 0], x: [1, 0, 0])))
+  let pod_outline = [[0.0 mm, -420.0 mm], [72.9 mm, -417.1 mm], [134.8 mm, -382.2 mm], [163.5 mm, -315.6 mm], [174.6 mm, -243.9 mm], [178.8 mm, -171.0 mm], [179.9 mm, -97.0 mm], [180.0 mm, -23.5 mm], [179.5 mm, 48.0 mm], [175.7 mm, 120.9 mm], [166.2 mm, 193.1 mm], [148.7 mm, 263.8 mm], [119.1 mm, 329.7 mm], [69.5 mm, 382.5 mm], [-0.8 mm, 400.0 mm], [-69.8 mm, 382.3 mm], [-119.3 mm, 329.4 mm], [-148.8 mm, 263.3 mm], [-166.3 mm, 192.5 mm], [-175.7 mm, 120.3 mm], [-179.6 mm, 47.2 mm], [-180.0 mm, -28.8 mm], [-179.9 mm, -98.5 mm], [-178.7 mm, -171.8 mm], [-174.6 mm, -244.4 mm], [-163.4 mm, -316.0 mm], [-134.6 mm, -382.4 mm], [-72.6 mm, -417.2 mm], [0.0 mm, -420.0 mm]]
+  let pod_curves = plot(v, from: 0.004, to: 0.994, count: 30, at: placed(scaled(pod_outline, by: [sqrt((1 - cos(180 deg * v)) / 2) * sqrt(1 - (1 - cos(180 deg * v)) / 2) * sqrt(sqrt(1 - (1 - cos(180 deg * v)) / 2)) / 0.431, (sqrt((1 - cos(180 deg * v)) / 2) * sqrt(1 - (1 - cos(180 deg * v)) / 2) * sqrt(sqrt(1 - (1 - cos(180 deg * v)) / 2)) / 0.431 + 2 * sqrt((1 - cos(180 deg * v)) / 2) * sqrt(1 - (1 - cos(180 deg * v)) / 2)) / 2]), on: place(origin: [800 mm, -2130 mm + 1550 mm * (1 - cos(180 deg * v)) / 2, 430 mm], z: [0, -1, 0], x: [1, 0, 0])))
+  // แถบไฟโค้งตามผิวซุ้มล้อ
+  lens_form = sew([outer_curves])
+  back_cut = cut(sew: [pod_curves])
+  band_top = cut(above: xy(574 mm))
+  band_bottom = cut(below: xy(546 mm))
+  band_end = cut(below: xz(1930 mm))
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,12 @@
+{"title":"Try it","show":"world","format":"4.163","physics":8,"result":"simulated","place":"airfield",
+"design":{"finish":{"canopy":"glass"}},
+"camera":{"from":["50 deg","9 deg"],"at":["tub",0,0,"550 mm"],"span":"6.8 m"},
+"joints":{"front_left_spin":{"sound":"motor","start":"0 deg"},"body_lift":{"sound":"motor"}},
+"props":{"cones":{"model":"cone","at":[0,0,0],"mass":"3 kg","copies":[{"at":["-2.2 m","-5 m",0]},{"at":["-2.2 m","2.5 m",0]},{"at":["-2.2 m","5.5 m",0]},{"at":["-2.2 m","8.5 m",0]}]}},
+"actors":{"crew":{"model":"worker","at":["-2.4 m","-3.4 m",0],"facing":"45 deg"}},
+"scenes":[
+{"title":"ออกตัว","duration":"6 s","expect":["travel of design over 3 m","design stays upright"],"inputs":["600 mm <= front_left_tire.zsize <= 760 mm"],
+"steps":[{"t":"0.6 s","for":"3.2 s","drive":"front_left_spin","to":"710 deg","most":"3000 N·m","hand":false,"hold":"999 s","button":"ออกตัว"},{"t":"1 s","actor":"crew","pose":"wave"}]},
+{"title":"ดูข้างใน","duration":"9 s","expect":["joint of body_lift under 5 mm","design stays upright"],"inputs":["all.zsize < 1400 mm"],
+"camera":{"from":["50 deg","12 deg"],"at":["tub",0,0,"1000 mm"],"span":"7.2 m"},
+"steps":[{"t":"0.6 s","for":"2.5 s","drive":"body_lift","to":"1300 mm","most":"15000 N","hand":false,"hold":"999 s","button":"ยกตัวถัง"},{"t":"5 s","for":"2.5 s","drive":"body_lift","to":0,"most":"15000 N","hand":false,"button":"ปิดตัวถัง"}]}]}

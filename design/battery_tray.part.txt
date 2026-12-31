@@ -1,0 +1,18 @@
+partdown 3
+part "ถาดแบตเตอรี่" {
+  material "6061-T6"
+  color "#b9c0c6"
+  made by machine
+  param wide = 840 mm "ความกว้าง"
+  param long = 1360 mm "ความยาว"
+  param tall = 120 mm "ความสูง"
+  sketch plan on xy(136 mm) { tray = rect(wide, long, center: [0, -120 mm], corner: 40 mm) }
+  tray = extrude(plan, tall)
+  // หกช่องสำหรับโมดูล คั่นด้วยคานกันกระแทก
+  sketch bays_plan on tray.top { bays = repeat(rect(385 mm, 420 mm, corner: 16 mm), at: grid(center: [0, -120 mm], count: [2, 3], step: [405 mm, 440 mm])) }
+  bays = cut(bays_plan, depth: 112 mm)
+  // ช่องข้างให้มองเห็นโมดูลเมื่อยกตัวถัง
+  sketch window_plan on yz { windows = repeat(rect(340 mm, 66 mm, corner: 14 mm), at: [[-560 mm, 196 mm], [-120 mm, 196 mm], [320 mm, 196 mm]]) }
+  windows = cut(window_plan)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ทะยานลม: รถสปอร์ตไฟฟ้าเพื่อการเรียนรู้</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;font-family:"Noto Sans Thai","Sarabun","Leelawadee UI",Thonburi,sans-serif;color:#33261f;background:#f4ece0}
+canvas{display:block;touch-action:none}
+header{position:fixed;left:20px;top:16px;pointer-events:none}h1{margin:0;font-size:26px}header p{margin:2px 0;font-size:14px;color:#6b574b}
+#panel{position:fixed;left:16px;right:16px;bottom:16px;margin:auto;max-width:760px;background:#fffaf2;border:1px solid #dccdb8;border-radius:12px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+label{font-size:14px;display:flex;align-items:center;gap:8px;flex:1 1 190px;white-space:nowrap}input[type=range]{flex:1;min-width:80px;accent-color:#c94f31}
+button{font:inherit;font-size:14px;padding:8px 14px;border:1px solid #b9472b;border-radius:8px;background:#fff;color:#a13a20;cursor:pointer}button[aria-pressed=true]{background:#b9472b;color:#fff}
+#info{position:fixed;right:16px;top:16px;width:min(290px,calc(100vw - 32px));background:#fffaf2;border:1px solid #dccdb8;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55}#info b{display:block;font-size:16px}
+@media(max-width:640px){#info{top:84px;left:16px;right:auto}h1{font-size:21px}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script></head>
+<body><header><h1>ทะยานลม</h1><p>รถสปอร์ตไฟฟ้าเพื่อการเรียนรู้</p></header>
+<div id="info" aria-live="polite">กำลังโหลดโมเดล…</div>
+<div id="panel"><label>ยกตัวถัง<input id="lift" type="range" min="0" max="1" step="0.01" value="0"></label>
+<label>แยกชิ้นส่วน<input id="explode" type="range" min="0" max="1" step="0.01" value="0"></label>
+<button id="spin" aria-pressed="false">หมุนล้อ</button><button id="reset">เริ่มใหม่</button></div>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from './vendor/addons/OrbitControls.js';
+import {GLTFLoader} from './vendor/addons/GLTFLoader.js';
+const PARTS=[
+[/^tub$/,'โครงห้องโดยสาร','โครงหลักที่รับแบตเตอรี่ เบาะ และระบบต่าง ๆ'],
+[/^floor$/,'พื้นรถ','แผ่นปิดใต้ท้องรถ ช่วยให้อากาศไหลผ่านเรียบขึ้น'],
+[/^battery_tray$/,'ถาดแบตเตอรี่','วางโมดูลแบตเตอรี่ไว้ต่ำกลางรถ'],
+[/^battery_lid$/,'ฝาแบตเตอรี่','ปิดคลุมโมดูลแบตเตอรี่'],
+[/^modules/,'โมดูลแบตเตอรี่','เก็บพลังงานไฟฟ้า และจ่ายไฟกระแสตรงให้อินเวอร์เตอร์'],
+[/motor$/,'มอเตอร์ไฟฟ้า','เปลี่ยนพลังงานไฟฟ้าเป็นการหมุน'],
+[/gearbox$/,'ชุดเฟืองทด','ลดรอบมอเตอร์และเพิ่มแรงบิดก่อนส่งไปที่ล้อ'],
+[/^inverter$/,'อินเวอร์เตอร์','แปลงไฟกระแสตรงเป็นกระแสสลับ เพื่อควบคุมมอเตอร์'],
+[/^charger$/,'เครื่องชาร์จในรถ','แปลงไฟบ้านกระแสสลับเป็นกระแสตรงเพื่อเก็บในแบตเตอรี่'],
+[/^radiator$/,'หม้อน้ำ','ระบายความร้อนออกจากระบบ'],
+[/cradle$/,'โครงยึดมอเตอร์','ยึดมอเตอร์และชุดเฟืองทด'],
+[/halfshaft$/,'เพลาขับ','ส่งแรงบิดจากชุดเฟืองทดไปที่ล้อ'],
+[/lower_arm$/,'ปีกนกล่าง','กำหนดแนวการเคลื่อนที่ขึ้นลงของล้อ'],
+[/upper_arm$/,'ปีกนกบน','ทำงานคู่กับปีกนกล่าง เพื่อคุมมุมล้อ'],
+[/coilover$/,'โช้กอัพและสปริง','รับแรงกระแทกและลดการเด้งของรถ'],
+[/upright$/,'ดุมยึดล้อ','เชื่อมล้อเข้ากับปีกนก'],
+[/caliper$/,'คาลิเปอร์เบรก','บีบผ้าเบรกเข้ากับจานเบรก'],
+[/brake_disc$/,'จานเบรก','เปลี่ยนพลังงานจลน์เป็นความร้อนเมื่อเบรก'],
+[/rim$/,'กระทะล้อ','รองรับยางและหมุนไปพร้อมจานเบรก'],
+[/tire$/,'ยาง','ส่งแรงขับและแรงเบรกลงสู่พื้น'],
+[/^seat$/,'ที่นั่ง','ที่นั่งผู้ขับ'],[/^steering$/,'แผงหน้าปัดและพวงมาลัย','ในโมเดลนี้ล้อหน้ายังเลี้ยวไม่ได้'],
+[/^body$/,'ตัวถัง','ทรงหยดน้ำ ออกแบบโดยเน้นการลู่ลม'],[/^canopy$/,'หลังคาครอบใส','ครอบห้องโดยสารและเปิดมุมมองรอบคัน'],
+[/^fin$/,'ครีบท้าย','ช่วยให้รถทรงตัวในทางตรงตามแนวคิดการออกแบบ'],[/^fender/,'ซุ้มล้อ','คลุมล้อแต่ละข้างแยกจากตัวถัง'],
+[/^headlamp/,'ไฟหน้า','ให้แสงสว่างด้านหน้า'],[/^taillamp/,'ไฟท้าย','ให้รถคันหลังมองเห็น']];
+const HINT='<b>แตะหรือคลิกชิ้นส่วน</b>เพื่อดูชื่อและหน้าที่ ลากเพื่อหมุน และเลื่อนเพื่อซูม';
+const $=i=>document.getElementById(i),info=$('info');
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;document.body.prepend(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color('#f4ece0');
+const cam=new THREE.PerspectiveCamera(38,1,.05,100),ctl=new OrbitControls(cam,renderer.domElement);
+ctl.enableDamping=true;ctl.minDistance=2;ctl.maxDistance=20;ctl.maxPolarAngle=1.55;
+const home=()=>{const k=innerWidth<innerHeight?1.9:1;cam.position.set(4.6*k,3*k,5.6*k);ctl.target.set(0,.65,0)};home();
+scene.add(new THREE.HemisphereLight('#ffffff','#cbb79c',1.5));
+const sun=new THREE.DirectionalLight('#fff6ea',1.9);sun.position.set(3,8,4);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-5});sun.shadow.normalBias=.03;scene.add(sun);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(14,64),new THREE.MeshStandardMaterial({color:'#d9cbb6',roughness:1}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const parts=[];let picked,spinning=false,angle=0;
+const shell=/^(body|canopy|fin|fender|headlamp|taillamp)/,cabin=/^(battery_lid|seat|steering)$/,wheel=/(rim|tire|brake_disc)$/;
+function pose(){const L=+$('lift').value*1300,E=+$('explode').value;
+ for(const p of parts){const up=shell.test(p.id)?L:cabin.test(p.id)?L/2:0;
+  p.o.position.copy(p.home).addScaledVector(p.dir,E);p.o.position.z+=up;
+  if(wheel.test(p.id))p.o.rotation.x=angle}}
+function pick(p){if(picked)picked.o.material.emissive.set(0);picked=p;if(!p){info.innerHTML=HINT;return}
+ p.o.material.emissive.set('#4a2a10');const d=PARTS.find(r=>r[0].test(p.id));info.innerHTML='<b></b><span></span>';info.firstChild.textContent=d?d[1]:p.id;info.lastChild.textContent=d?d[2]:''}
+new GLTFLoader().load('./model/thayan-lom.glb',g=>{const c=new THREE.Vector3(0,0,450),b=new THREE.Box3();
+ g.scene.traverse(o=>{if(!o.isMesh)return;o.material=o.material.clone();o.castShadow=o.receiveShadow=true;o.matrixAutoUpdate=true;
+  o.geometry.computeBoundingBox();b.copy(o.geometry.boundingBox).translate(o.position);
+  const dir=b.getCenter(new THREE.Vector3()).sub(c);dir.set(dir.x*.9,dir.y*.55,dir.z*1.1);
+  const id=o.userData.id;if(shell.test(id))dir.z+=1100;else if(cabin.test(id))dir.z+=550;else dir.z=Math.max(dir.z,0)+(/^modules/.test(id)?250:0);
+  parts.push({o,id,home:o.position.clone(),dir})});
+ scene.add(g.scene);info.innerHTML=HINT;pose();window.ready=true},undefined,()=>{info.textContent='โหลดโมเดลไม่สำเร็จ ถ้าเปิดไฟล์จากเครื่องโดยตรง ให้เปิดผ่านเว็บเซิร์ฟเวอร์แทน (ดู README)'});
+$('lift').oninput=$('explode').oninput=pose;
+$('spin').onclick=()=>{spinning=!spinning;$('spin').setAttribute('aria-pressed',spinning)};
+$('reset').onclick=()=>{$('lift').value=$('explode').value=0;spinning=false;angle=0;$('spin').setAttribute('aria-pressed',false);pick();home();pose()};
+let down;renderer.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;
+ const r=new THREE.Raycaster();r.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),cam);
+ const h=r.intersectObjects(parts.map(p=>p.o))[0];pick(h&&parts.find(p=>p.o===h.object))});
+const size=()=>{renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};addEventListener('resize',size);size();
+const clock=new THREE.Clock();renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.1);if(spinning){angle+=dt*4;pose()}ctl.update();renderer.render(scene,cam)});
+</script></body></html>

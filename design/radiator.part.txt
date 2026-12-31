@@ -1,0 +1,12 @@
+partdown 3
+part "หม้อน้ำระบายความร้อน" {
+  material "6061-T6"
+  color "#8d959c"
+  bought
+  designation "หม้อน้ำอะลูมิเนียม 420 x 215 x 60 mm"
+  sketch plan on xz(1960 mm) { core = rect(420 mm, 215 mm, center: [0, 330 mm], corner: 12 mm) }
+  core = extrude(plan, 60 mm)
+  sketch slot_plan on core.front { slots = repeat(rect(360 mm, 8 mm), at: row(from: [0, 245 mm], to: [0, 415 mm], count: 11)) }
+  slots = cut(slot_plan, depth: 14 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "โมดูลแบตเตอรี่" {
+  material "Lithium-ion cells" (density: 2400 kg/m3)
+  color "#3f9b7a"
+  bought
+  designation "โมดูลแบตเตอรี่ลิเธียมไอออน 370 x 405 x 92 mm"
+  sketch plan on xy { pack = rect(370 mm, 405 mm, corner: 10 mm) }
+  pack = extrude(plan, 92 mm)
+  // ร่องแบ่งเซลล์ให้เห็นว่าโมดูลมีหลายเซลล์
+  sketch lines_plan on pack.top { lines = repeat(rect(350 mm, 5 mm), at: row(from: [0, -165 mm], to: [0, 165 mm], count: 12)) }
+  lines = cut(lines_plan, depth: 8 mm)
+  // ขั้วไฟฟ้า
+  sketch pole_plan on pack.top { poles = repeat(circle(d: 24 mm), at: [[-150 mm, 184 mm], [150 mm, 184 mm]]) }
+  poles = extrude(pole_plan, 10 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

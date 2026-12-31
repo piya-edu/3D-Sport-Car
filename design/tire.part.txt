@@ -1,0 +1,15 @@
+partdown 3
+part "ยาง" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#2f3133"
+  bought
+  designation "ยางหน้ากว้าง 230 mm เส้นผ่านศูนย์กลาง 680 mm"
+  sketch half on xz {
+    tread = path([-105 mm, 250 mm], line([105 mm, 250 mm]), spline([[116 mm, 290 mm], [104 mm, 328 mm]]), line([80 mm, 340 mm]), line([-80 mm, 340 mm]), line([-104 mm, 328 mm]), spline([[-116 mm, 290 mm], [-105 mm, 250 mm]]))
+  }
+  tread = revolve(half, axis: x)
+  // ร่องรีดน้ำ
+  sketch groove_plan on xz { grooves = repeat(rect(10 mm, 16 mm), at: [[-45 mm, 338 mm], [0, 338 mm], [45 mm, 338 mm]]) }
+  grooves = cut(groove_plan, axis: x)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

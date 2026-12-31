@@ -1,0 +1,14 @@
+partdown 3
+part "ชุดเฟืองทด" {
+  material "6061-T6"
+  color "#b9c0c6"
+  made by machine
+  sketch case_plan on yz(61 mm) { case = circle(d: 245 mm, center: [0, 340 mm]) + circle(d: 150 mm, center: [90 mm, 380 mm]) }
+  case = extrude(case_plan, 142 mm)
+  sketch shaft_plan on yz(190 mm) { shaft = circle(d: 50 mm, center: [0, 340 mm]) }
+  shaft = extrude(shaft_plan, 36 mm)
+  // สลักรอบฝาครอบ
+  sketch bolt_plan on yz(66 mm) { bolts = repeat(circle(d: 14 mm), at: ring(center: [0, 340 mm], d: 238 mm, count: 10)) }
+  bolts = extrude(bolt_plan, 130 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "ฝาแบตเตอรี่" {
+  material "6061-T6"
+  color "#f3e6cf"
+  made by machine
+  sketch plan on xy(257 mm) { lid = rect(840 mm, 1360 mm, center: [0, -120 mm], corner: 40 mm) }
+  lid = extrude(plan, 5 mm)
+  // สันเสริมความแข็ง
+  sketch rib_plan on lid.top { ribs = repeat(slot(from: [-340 mm, 0], to: [340 mm, 0], width: 40 mm), at: row(from: [0, -700 mm], to: [0, 460 mm], count: 6)) }
+  ribs = extrude(rib_plan, 8 mm, draft: 20 deg)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}
